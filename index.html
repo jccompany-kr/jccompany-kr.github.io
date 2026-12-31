@@ -881,6 +881,59 @@
     margin-top: 2px;
     flex-wrap: wrap;
   }
+  .lb-stage-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .lb-frame-ruler {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 26px;
+    pointer-events: none;
+    border-top: 1.5px solid #E0B567;
+    margin-top: 2px;
+  }
+  .lb-frame-ruler.show {
+    display: block;
+  }
+  .lb-fr-tick {
+    position: absolute;
+    top: -1.5px;
+    width: 1.5px;
+    background: #E0B567;
+    transform: translateX(-50%);
+  }
+  .lb-fr-tick--maj {
+    height: 9px;
+    background: #FFF8E1;
+  }
+  .lb-fr-tick--half {
+    height: 7px;
+    background: #E0B567;
+  }
+  .lb-fr-tick--min {
+    height: 4.5px;
+    background: rgba(224, 181, 103, 0.72);
+  }
+  .lb-fr-lbl {
+    position: absolute;
+    top: 11px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFF8E1;
+    line-height: 1;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+    transform: translateX(-50%);
+  }
+  .lb-fr-lbl--start { left: 0%; transform: none; }
+  .lb-fr-lbl--end { right: 0%; left: auto; transform: none; color: #E0B567; }
+  .lb-fr-lbl--gold { color: #E0B567; }
   .lb-stage-wrap {
     display: flex;
     flex-direction: column;
@@ -2072,25 +2125,40 @@
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="lb-stage-wrap">
-    <div class="lb-stage" id="lbStage">
-      <img id="lbImg" src="" alt="">
-      <div class="lb-mag" id="lbMag" aria-hidden="true">
-        <svg class="lb-mag-svg" viewBox="0 0 100 100">
-          <line x1="47" y1="50" x2="53" y2="50" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
-          <line x1="50" y1="47" x2="50" y2="53" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
-          <rect x="10" y="68" width="80" height="15" rx="3" fill="rgba(10,10,9,0.76)"/>
-          <line x1="13.3" y1="74" x2="86.7" y2="74" stroke="#FFF8E1" stroke-width="1"/>
-          <line x1="13.3" y1="69" x2="13.3" y2="74" stroke="#E0B567" stroke-width="1.2"/>
-          <line x1="31.7" y1="71" x2="31.7" y2="74" stroke="#E0B567" stroke-width="0.9"/>
-          <line x1="50" y1="69" x2="50" y2="74" stroke="#E0B567" stroke-width="1.2"/>
-          <line x1="68.3" y1="71" x2="68.3" y2="74" stroke="#E0B567" stroke-width="0.9"/>
-          <line x1="86.7" y1="69" x2="86.7" y2="74" stroke="#E0B567" stroke-width="1.2"/>
-          <text x="12" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">0</text>
-          <text x="44.5" y="81" fill="#E0B567" font-size="5.5" font-weight="700">1/4"</text>
-          <text x="80" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">1/2"</text>
-        </svg>
+    <div class="lb-stage-col">
+      <div class="lb-stage" id="lbStage">
+        <img id="lbImg" src="" alt="">
+        <div class="lb-mag" id="lbMag" aria-hidden="true">
+          <svg class="lb-mag-svg" viewBox="0 0 100 100">
+            <line x1="47" y1="50" x2="53" y2="50" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
+            <line x1="50" y1="47" x2="50" y2="53" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
+            <rect x="10" y="68" width="80" height="15" rx="3" fill="rgba(10,10,9,0.76)"/>
+            <line x1="13.3" y1="74" x2="86.7" y2="74" stroke="#FFF8E1" stroke-width="1"/>
+            <line x1="13.3" y1="69" x2="13.3" y2="74" stroke="#E0B567" stroke-width="1.2"/>
+            <line x1="31.7" y1="71" x2="31.7" y2="74" stroke="#E0B567" stroke-width="0.9"/>
+            <line x1="50" y1="69" x2="50" y2="74" stroke="#E0B567" stroke-width="1.2"/>
+            <line x1="68.3" y1="71" x2="68.3" y2="74" stroke="#E0B567" stroke-width="0.9"/>
+            <line x1="86.7" y1="69" x2="86.7" y2="74" stroke="#E0B567" stroke-width="1.2"/>
+            <text x="12" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">0</text>
+            <text x="44.5" y="81" fill="#E0B567" font-size="5.5" font-weight="700">1/4"</text>
+            <text x="80" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">1/2"</text>
+          </svg>
+        </div>
+        <div class="lb-mag-hint" id="lbMagHint">손가락·마우스로 훑어 실시간 루페 확인</div>
       </div>
-      <div class="lb-mag-hint" id="lbMagHint">손가락·마우스로 훑어 실시간 루페 확인</div>
+      <div class="lb-frame-ruler" id="lbFrameRuler" aria-hidden="true">
+        <span class="lb-fr-tick lb-fr-tick--maj" style="left:0%"></span>
+        <span class="lb-fr-tick lb-fr-tick--min" style="left:17.36%"></span>
+        <span class="lb-fr-tick lb-fr-tick--half" style="left:34.72%"></span>
+        <span class="lb-fr-tick lb-fr-tick--min" style="left:52.08%"></span>
+        <span class="lb-fr-tick lb-fr-tick--maj" style="left:69.44%"></span>
+        <span class="lb-fr-tick lb-fr-tick--min" style="left:86.81%"></span>
+        <span class="lb-fr-tick lb-fr-tick--maj" style="left:100%"></span>
+        <span class="lb-fr-lbl lb-fr-lbl--start">0"</span>
+        <span class="lb-fr-lbl lb-fr-lbl--gold" style="left:34.72%">0.5"</span>
+        <span class="lb-fr-lbl" style="left:69.44%">1"</span>
+        <span class="lb-fr-lbl lb-fr-lbl--end">1.44"</span>
+      </div>
     </div>
     <div class="lb-side-rail" id="lbTabs" role="tablist" aria-label="원단 사진 보기 전환">
       <button class="lb-tab active" type="button" data-lb-mode="full" aria-label="전체 사진 보기">
@@ -2295,6 +2363,8 @@
   }
   function setLoupeActive(on) {
     const canLoupe = !!(lbSources && (lbMode === 'face' || lbMode === 'back'));
+    const lbFrameRuler = document.getElementById('lbFrameRuler');
+    if (lbFrameRuler) lbFrameRuler.classList.toggle('show', canLoupe);
     loupeActive = canLoupe && on;
     lbLoupeToggle.classList.toggle('show', canLoupe);
     lbLoupeToggle.classList.toggle('active', loupeActive);
