@@ -970,25 +970,50 @@
     .lb-stage-wrap {
       flex-direction: row;
       align-items: center;
-      gap: 16px;
+      justify-content: center;
+      gap: 18px;
+      width: auto;
+      max-width: 96vw;
     }
     .lb-stage-wrap .lb-stage {
-      width: auto;
-      flex: 1 1 auto;
-      max-width: min(82vw, 980px);
+      width: fit-content;
+      flex: 0 1 auto;
+      max-width: min(76vw, 860px);
+      height: auto;
+      max-height: 74vh;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .lb-stage-wrap .lb-stage img {
+      max-width: min(76vw, 860px);
+      max-height: 74vh;
     }
     .lb-side-rail {
       flex-direction: column;
-      padding: 14px 12px;
-      gap: 12px;
+      padding: 16px 14px;
+      gap: 14px;
+      border-radius: 20px;
     }
     .lb-tab {
-      min-width: 96px;
-      padding: 8px 10px;
+      min-width: 132px;
+      padding: 10px 12px;
+      gap: 8px;
+      border-radius: 16px;
     }
     .lb-tab-thumb {
-      width: 72px;
-      height: 72px;
+      width: 104px;
+      height: 104px;
+      border-radius: 14px;
+    }
+    .lb-tab-thumb--circle {
+      border-radius: 999px;
+      border-width: 2.5px;
+    }
+    .lb-tab-pill {
+      font-size: 12px;
+      padding: 3px 13px;
     }
   }
   .lb-loupe-toggle {
