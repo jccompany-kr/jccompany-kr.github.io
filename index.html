@@ -829,36 +829,39 @@
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(5, 5, 4, 0.94);
+    background: rgba(5, 5, 4, 0.95);
     display: none;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 20px;
-    gap: 12px;
+    justify-content: flex-start;
+    padding: max(58px, calc(env(safe-area-inset-top) + 46px)) 14px max(24px, env(safe-area-inset-bottom));
+    gap: 10px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .lightbox.open { display: flex; }
   .lb-stage {
     position: relative;
-    width: 100%;
-    max-width: 96vw;
-    height: 70vh;
-    max-height: 72vh;
+    width: fit-content;
+    max-width: min(92vw, 460px);
+    height: auto;
+    max-height: 48dvh;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: transparent;
+    border: 0;
     touch-action: none;
     cursor: zoom-in;
+    flex-shrink: 0;
   }
   .lb-stage.zoomed { cursor: grab; }
   .lb-stage.dragging { cursor: grabbing; }
   .lightbox img {
-    max-width: 100%;
-    max-height: 100%;
+    max-width: min(92vw, 460px);
+    max-height: 48dvh;
     border-radius: 8px;
     object-fit: contain;
     transform-origin: center center;
@@ -967,6 +970,11 @@
     color: #0B0B0A;
   }
   @media (min-width: 768px) {
+    .lightbox {
+      justify-content: center;
+      padding: 24px 20px;
+      gap: 12px;
+    }
     .lb-stage-wrap {
       flex-direction: row;
       align-items: center;
@@ -1048,8 +1056,8 @@
   }
   .lb-mag {
     position: absolute;
-    width: 192px;
-    height: 192px;
+    width: 156px;
+    height: 156px;
     border-radius: 999px;
     border: 3px solid var(--gold-bright);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 245, 210, 0.45);
@@ -1112,15 +1120,22 @@
     padding: 8px 6px;
   }
   .lightbox-close {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    right: max(12px, env(safe-area-inset-right));
+    z-index: 120;
     min-height: 44px;
-    padding: 0 22px;
+    padding: 0 20px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.22);
-    color: var(--text);
+    background: rgba(20, 20, 18, 0.92);
+    border: 1.5px solid rgba(224, 181, 103, 0.72);
+    color: var(--gold-light);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   /* Wide screens */
@@ -1339,8 +1354,8 @@
     </div>
 
     <div class="chip-row" role="tablist" aria-label="원단 카테고리 필터">
-      <button class="chip active" type="button" data-filter="all">전체 (6)</button>
-      <button class="chip" type="button" data-filter="poly-span">폴리 스판 (2)</button>
+      <button class="chip active" type="button" data-filter="all">전체 (7)</button>
+      <button class="chip" type="button" data-filter="poly-span">폴리 스판 (3)</button>
       <button class="chip" type="button" data-filter="poly-100">폴리 100% (3)</button>
       <button class="chip" type="button" data-filter="nylon-cool">나일론 냉감 (1)</button>
     </div>
