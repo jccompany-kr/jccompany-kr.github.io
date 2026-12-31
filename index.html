@@ -878,33 +878,118 @@
     margin-top: 2px;
     flex-wrap: wrap;
   }
-  .lb-tabs {
-    display: none;
+  .lb-stage-wrap {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 6px;
-    padding: 4px;
-    border-radius: 999px;
-    background: rgba(20, 20, 18, 0.92);
-    border: 1px solid rgba(224, 181, 103, 0.36);
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 96vw;
   }
-  .lb-tabs.show {
-    display: inline-flex;
+  .lb-side-rail {
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 16px;
+    background: rgba(20, 20, 18, 0.94);
+    border: 1px solid rgba(224, 181, 103, 0.32);
+    flex-shrink: 0;
+  }
+  .lb-side-rail.show {
+    display: flex;
   }
   .lb-tab {
-    border: 0;
-    background: transparent;
+    border: 1.5px solid transparent;
+    background: rgba(255, 255, 255, 0.03);
     color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 7px 14px;
-    border-radius: 999px;
+    padding: 6px 8px;
+    border-radius: 12px;
     cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s ease, color 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 74px;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.14s ease;
+  }
+  .lb-tab:hover {
+    border-color: rgba(224, 181, 103, 0.55);
   }
   .lb-tab.active {
+    background: rgba(224, 181, 103, 0.12);
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 1px rgba(224, 181, 103, 0.32);
+  }
+  .lb-tab-thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    background: #0B0B0A;
+    display: block;
+    position: relative;
+  }
+  .lb-tab-thumb--circle {
+    border-radius: 999px;
+    border: 2px solid rgba(224, 181, 103, 0.72);
+  }
+  .lb-tab.active .lb-tab-thumb {
+    border-color: var(--gold-bright);
+  }
+  .lb-tab-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .lb-tab-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5px 9px;
+    border-radius: 999px;
+    background: #0E0E0C;
+    border: 1.2px solid rgba(224, 181, 103, 0.55);
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .lb-tab.active .lb-tab-pill {
     background: var(--gold-bright);
+    border-color: var(--gold-bright);
     color: #0B0B0A;
+  }
+  @media (min-width: 768px) {
+    .lb-stage-wrap {
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+    }
+    .lb-stage-wrap .lb-stage {
+      width: auto;
+      flex: 1 1 auto;
+      max-width: min(82vw, 980px);
+    }
+    .lb-side-rail {
+      flex-direction: column;
+      padding: 14px 12px;
+      gap: 12px;
+    }
+    .lb-tab {
+      min-width: 96px;
+      padding: 8px 10px;
+    }
+    .lb-tab-thumb {
+      width: 72px;
+      height: 72px;
+    }
   }
   .lb-loupe-toggle {
     display: none;
@@ -1634,30 +1719,41 @@
 
 <!-- Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="원단 사진 보기 전환">
-    <button class="lb-tab active" type="button" data-lb-mode="full">전체</button>
-    <button class="lb-tab" type="button" data-lb-mode="face">FACE 겉면</button>
-    <button class="lb-tab" type="button" data-lb-mode="back">BACK 안면</button>
-  </div>
-  <div class="lb-stage" id="lbStage">
-    <img id="lbImg" src="" alt="">
-    <div class="lb-mag" id="lbMag" aria-hidden="true">
-      <svg class="lb-mag-svg" viewBox="0 0 100 100">
-        <line x1="47" y1="50" x2="53" y2="50" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
-        <line x1="50" y1="47" x2="50" y2="53" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
-        <rect x="10" y="68" width="80" height="15" rx="3" fill="rgba(10,10,9,0.76)"/>
-        <line x1="13.3" y1="74" x2="86.7" y2="74" stroke="#FFF8E1" stroke-width="1"/>
-        <line x1="13.3" y1="69" x2="13.3" y2="74" stroke="#E0B567" stroke-width="1.2"/>
-        <line x1="31.7" y1="71" x2="31.7" y2="74" stroke="#E0B567" stroke-width="0.9"/>
-        <line x1="50" y1="69" x2="50" y2="74" stroke="#E0B567" stroke-width="1.2"/>
-        <line x1="68.3" y1="71" x2="68.3" y2="74" stroke="#E0B567" stroke-width="0.9"/>
-        <line x1="86.7" y1="69" x2="86.7" y2="74" stroke="#E0B567" stroke-width="1.2"/>
-        <text x="12" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">0</text>
-        <text x="44.5" y="81" fill="#E0B567" font-size="5.5" font-weight="700">1/4"</text>
-        <text x="80" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">1/2"</text>
-      </svg>
+  <div class="lb-stage-wrap">
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="">
+      <div class="lb-mag" id="lbMag" aria-hidden="true">
+        <svg class="lb-mag-svg" viewBox="0 0 100 100">
+          <line x1="47" y1="50" x2="53" y2="50" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
+          <line x1="50" y1="47" x2="50" y2="53" stroke="rgba(224,181,103,0.7)" stroke-width="0.6"/>
+          <rect x="10" y="68" width="80" height="15" rx="3" fill="rgba(10,10,9,0.76)"/>
+          <line x1="13.3" y1="74" x2="86.7" y2="74" stroke="#FFF8E1" stroke-width="1"/>
+          <line x1="13.3" y1="69" x2="13.3" y2="74" stroke="#E0B567" stroke-width="1.2"/>
+          <line x1="31.7" y1="71" x2="31.7" y2="74" stroke="#E0B567" stroke-width="0.9"/>
+          <line x1="50" y1="69" x2="50" y2="74" stroke="#E0B567" stroke-width="1.2"/>
+          <line x1="68.3" y1="71" x2="68.3" y2="74" stroke="#E0B567" stroke-width="0.9"/>
+          <line x1="86.7" y1="69" x2="86.7" y2="74" stroke="#E0B567" stroke-width="1.2"/>
+          <text x="12" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">0</text>
+          <text x="44.5" y="81" fill="#E0B567" font-size="5.5" font-weight="700">1/4"</text>
+          <text x="80" y="81" fill="#FFF8E1" font-size="5.5" font-weight="700">1/2"</text>
+        </svg>
+      </div>
+      <div class="lb-mag-hint" id="lbMagHint">손가락·마우스로 훑어 실시간 루페 확인</div>
     </div>
-    <div class="lb-mag-hint" id="lbMagHint">손가락·마우스로 훑어 실시간 루페 확인</div>
+    <div class="lb-side-rail" id="lbTabs" role="tablist" aria-label="원단 사진 보기 전환">
+      <button class="lb-tab active" type="button" data-lb-mode="full" aria-label="전체 사진 보기">
+        <span class="lb-tab-thumb"><img id="lbThumbFull" src="" alt=""></span>
+        <span class="lb-tab-pill">전체</span>
+      </button>
+      <button class="lb-tab" type="button" data-lb-mode="face" aria-label="FACE 겉면 보기">
+        <span class="lb-tab-thumb lb-tab-thumb--circle"><img id="lbThumbFace" src="" alt=""></span>
+        <span class="lb-tab-pill">FACE</span>
+      </button>
+      <button class="lb-tab" type="button" data-lb-mode="back" aria-label="BACK 안면 보기">
+        <span class="lb-tab-thumb lb-tab-thumb--circle"><img id="lbThumbBack" src="" alt=""></span>
+        <span class="lb-tab-pill">BACK</span>
+      </button>
+    </div>
   </div>
   <div class="lightbox-cap" id="lbCap"></div>
   <div class="lightbox-sub" id="lbSub"></div>
@@ -1801,6 +1897,9 @@
   const lbZoomLabel = document.getElementById('lbZoomLabel');
   const lbTabs = document.getElementById('lbTabs');
   const lbTabBtns = Array.from(document.querySelectorAll('.lb-tab'));
+  const lbThumbFull = document.getElementById('lbThumbFull');
+  const lbThumbFace = document.getElementById('lbThumbFace');
+  const lbThumbBack = document.getElementById('lbThumbBack');
   const lbLoupeToggle = document.getElementById('lbLoupeToggle');
   const lbMag = document.getElementById('lbMag');
   const lbMagHint = document.getElementById('lbMagHint');
@@ -1917,6 +2016,11 @@
       lbSources = hasMacros
         ? { full: imgSrc, face: faceSrc, back: backSrc, cap: capTxt }
         : null;
+      if (lbSources) {
+        lbThumbFull.src = lbSources.full;
+        lbThumbFace.src = lbSources.face;
+        lbThumbBack.src = lbSources.back;
+      }
       lbCap.textContent = capTxt;
       lbSub.textContent = subTxt;
       lb.classList.add('open');
